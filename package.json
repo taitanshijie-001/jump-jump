@@ -1,0 +1,20 @@
+{
+  "name": "jump-jump",
+  "version": "1.0.0",
+  "description": "跳一跳 - Jump Jump game with Vercel Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "serve .",
+    "build": "echo 'Static site - no build step required'",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": [
+    "game",
+    "jump"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.3.1"
+  }
+}

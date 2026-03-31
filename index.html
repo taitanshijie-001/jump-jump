@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="跳一跳 - 超好玩的休闲小游戏">
+    <meta name="theme-color" content="#667eea">
+    <title>跳一跳 - Jump Jump</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏容器 -->
+    <div class="game-container">
+        <!-- 游戏头部 -->
+        <header class="game-header">
+            <div class="header-left">
+                <div class="game-logo">
+                    <span class="logo-text">跳一跳</span>
+                    <span class="logo-subtext">Jump Jump</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="score-container">
+                    <div class="score-label">得分</div>
+                    <div class="score-value" id="score">0</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="best-score">
+                    <span class="best-label">最高分</span>
+                    <span class="best-value" id="bestScore">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- 游戏主体 -->
+        <main class="game-main">
+            <canvas id="gameCanvas" class="game-canvas"></canvas>
+            
+            <!-- 蓄力条 -->
+            <div class="power-bar-container" id="powerBarContainer">
+                <div class="power-bar-bg"></div>
+                <div class="power-bar" id="powerBar"></div>
+                <div class="power-levels">
+                    <div class="level level-1">LOW</div>
+                    <div class="level level-2">MID</div>
+                    <div class="level level-3">HIGH</div>
+                </div>
+            </div>
+            
+            <!-- 游戏提示 -->
+            <div class="game-hint" id="hint">
+                <div class="hint-icon">👆</div>
+                <div class="hint-text">长按屏幕蓄力，松开跳跃！</div>
+            </div>
+            
+        </main>
+    </div>
+    
+    <!-- 开始屏幕 -->
+    <div class="screen start-screen" id="startScreen">
+        <div class="screen-content">
+            <div class="game-title">
+                <span class="title-main">跳一跳</span>
+                <span class="title-sub">Jump Jump</span>
+            </div>
+            
+            <div class="game-preview">
+                <div class="preview-animation">
+                    <div class="preview-ball"></div>
+                    <div class="preview-platform preview-platform-1"></div>
+                    <div class="preview-platform preview-platform-2"></div>
+                </div>
+            </div>
+            
+            <div class="game-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <div class="feature-text">简单易玩</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-text">挑战高分</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-text">精美画面</div>
+                </div>
+            </div>
+            
+            <div class="game-buttons">
+                <button class="btn btn-primary" id="startBtn">开始游戏</button>
+                <div class="difficulty-select">
+                    <label class="difficulty-label">难度选择:</label>
+                    <select class="difficulty-input" id="difficulty">
+                        <option value="easy">简单</option>
+                        <option value="normal" selected>普通</option>
+                        <option value="hard">困难</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" id="rulesBtn">游戏规则</button>
+            
+            <!-- 规则弹窗 -->
+            <div class="modal rules-modal" id="rulesModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>游戏规则</h3>
+                        <button class="modal-close" id="closeRules">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <ul>
+                            <li>长按屏幕蓄力，松开跳跃</li>
+                            <li>玩家角色落在平台上即可获得1分</li>
+                            <li>落在平台中心获得2分</li>
+                            <li>收集道具获得额外分数：金币(1分)、钻石(3分)、皇冠(10分)</li>
+                            <li>碰到炸弹扣除10分</li>
+                            <li>掉落则游戏结束</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 游戏结束屏幕 -->
+    <div class="screen game-over-screen hidden" id="gameOverScreen">
+        <div class="screen-content">
+            <div class="game-over-title">游戏结束</div>
+            <div class="final-stats">
+                <div class="stat-row">
+                    <span class="stat-label">最终得分</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">跳跃次数</span>
+                    <span class="stat-value" id="finalTotalJumps">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">完美着陆</span>
+                    <span class="stat-value" id="finalPerfectLands">0</span>
+                </div>
+            </div>
+            
+            <div class="new-record" id="newRecord">
+                <div class="record-icon">🎉</div>
+                <div class="record-text">新纪录！</div>
+            </div>
+            
+            <div class="game-buttons">
+                <button class="btn btn-primary" id="restartBtn">再玩一次</button>
+                <button class="btn btn-secondary" id="shareBtn">分享成绩</button>
+            </div>
+            
+            <div class="game-author">游戏作者：微信Mojito_Havana_</div>
+        </div>
+    </div>
+    
+    <!-- 胜利屏幕 -->
+    <div class="screen win-screen hidden" id="winScreen">
+        <div class="screen-content">
+            <div class="win-title">🎉 恭喜通关！</div>
+            <div class="win-message">你是真正的跳一跳大师！</div>
+            <div class="win-stats">
+                <div class="stat-row">
+                    <span class="stat-label">最终得分</span>
+                    <span class="stat-value" id="winScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">完美着陆</span>
+                    <span class="stat-value" id="winPerfect">0</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="playAgainBtn">再玩一次</button>
+        </div>
+    </div>
+    
+
+    
+    <!-- 加载屏幕 -->
+    <div class="screen loading-screen" id="loadingScreen" style="display: flex;">
+        <div class="loading-content">
+            <div class="loading-logo">跳一跳</div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+                <div class="progress-text">加载中...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 分享弹窗 -->
+    <div class="modal share-modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>分享成绩</h3>
+                <button class="modal-close" id="closeShare">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-card">
+                    <div class="share-title">跳一跳</div>
+                    <div class="share-title-en">Jump Jump</div>
+                    <div class="share-score">得分: <span id="shareScore">0</span></div>
+                    <div class="share-message">我在跳一跳中获得了高分，快来挑战我吧！</div>
+                </div>
+                <div class="share-buttons">
+                    <button class="btn btn-share" id="copyLink">复制链接</button>
+                    <button class="btn btn-share" id="copyImage">保存图片</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+    <script src="game.js"></script>
+</body>
+</html>
